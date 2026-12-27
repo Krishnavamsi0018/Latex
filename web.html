@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Vault — 10 Programs</title>
+<style>
+  :root{
+    --ink:#14161b;
+    --card:#1b1e25;
+    --card-border:#2a2e37;
+    --paper:#e9e6de;
+    --paper-dim:#9a9da6;
+    --gold:#c9a227;
+    --gold-dim:#8a7020;
+    --green:#4caf6d;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:900px;
+    margin:0 auto;
+    padding:32px 18px 80px;
+  }
+  header{
+    padding:18px 0 26px;
+    border-bottom:1px solid var(--card-border);
+    margin-bottom:22px;
+  }
+  header h1{
+    margin:0 0 6px;
+    font-size:1.5rem;
+    letter-spacing:0.5px;
+    color:var(--paper);
+  }
+  header h1 span{color:var(--gold);}
+  header p{
+    margin:0;
+    color:#8b8e97;
+    font-size:0.85rem;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:6px;
+    margin-bottom:14px;
+    overflow:hidden;
+  }
+  .card-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:14px 16px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .card-head:hover{background:#20242c;}
+  .card-title{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    min-width:0;
+  }
+  .num{
+    color:var(--gold);
+    font-weight:700;
+    flex-shrink:0;
+    font-size:0.85rem;
+  }
+  .desc{
+    color:var(--paper);
+    font-size:0.85rem;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+  }
+  .copy-btn{
+    background:transparent;
+    border:1px solid var(--gold-dim);
+    color:var(--gold);
+    padding:6px 12px;
+    border-radius:4px;
+    font-size:0.75rem;
+    font-family:inherit;
+    cursor:pointer;
+    transition:background 0.15s,color 0.15s;
+    white-space:nowrap;
+  }
+  .copy-btn:hover{background:var(--gold);color:#1a1a1a;}
+  .copy-btn.copied{background:var(--green);border-color:var(--green);color:#0d0d0d;}
+  .chev{
+    color:#666;
+    font-size:0.7rem;
+    transition:transform 0.15s;
+    flex-shrink:0;
+  }
+  .card.open .chev{transform:rotate(90deg);}
+  .card-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.2s ease;
+    border-top:1px solid transparent;
+  }
+  .card.open .card-body{
+    max-height:none;
+    border-top:1px solid var(--card-border);
+  }
+  pre{
+    margin:0;
+    padding:14px 16px;
+    font-size:0.78rem;
+    line-height:1.5;
+    color:#cfd2d8;
+    overflow-x:auto;
+    white-space:pre;
+  }
+  .file-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:10px 16px;
+    background:#20242c;
+    color:var(--gold);
+    font-size:0.78rem;
+  }
+  pre + .file-head{border-top:1px solid var(--card-border);}
+  .note{
+    padding:10px 16px;
+    color:var(--paper-dim);
+    font-size:0.75rem;
+    line-height:1.5;
+    border-bottom:1px solid var(--card-border);
+  }
+  .count{color:var(--paper-dim);font-size:0.75rem;white-space:nowrap;}
+  footer{
+    margin-top:28px;
+    text-align:center;
+    color:#5a5d66;
+    font-size:0.72rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Web <span>Vault</span></h1>
+    <p>BCSL504 Web Technology Lab · 10 programs · click a row to preview · click Copy to grab the code</p>
+  </header>
+
+  <div id="list"></div>
+
+  <footer>Krishna — VTU CSE · offline, no login, no tracking</footer>
+</div>
+
+<script>
+const programs = [
+{title:"Basic HTML tags — My First Web Page", files:[
+{name:"Myfirstwebpage.html", code:`<!DOCTYPE html>
+<html>
+<head>
+  <title>My First Web Page</title>
+</head>
+<body>
+
+  <\!-- Moving text -->
+  <marquee>Basic HTML Tags</marquee>
+
+  <\!-- Different heading tags -->
+  <h1>This is an H1 heading</h1>
+  <h2>This is an H2 heading</h2>
+  <h3>This is an H3 heading</h3>
+  <h4>This is an H4 heading</h4>
+  <h5>This is an H5 heading</h5>
+  <h6>This is an H6 heading</h6>
+
+  <\!-- Paragraph -->
+  <p>This is a paragraph demonstrating the use of the paragraph tag in HTML.</p>
+
+  <\!-- Horizontal line -->
+  <hr>
+
+  <\!-- Line break -->
+  <p>This is a line of text before the break.<br>This is a line of text after the break.</p>
+
+  <\!-- Block Quote -->
+  <blockquote>
+    This is a blockquote. It is used to display a quotation or excerpt from another source.
+  </blockquote>
+
+  <\!-- Pre tag -->
+  <pre>
+This is preformatted text.
+It preserves spaces and line breaks.
+  </pre>
+
+  <\!-- Different Logical Style tags -->
+  <p>This is <b>bold</b> text.</p>
+  <p>This is <i>italicized</i> text.</p>
+  <p>This is <u>underlined</u> text.</p>
+  <p>This is <sup>superscript</sup> text.</p>
+  <p>This is <sub>subscript</sub> text.</p>
+  <p>This is <em>emphasized</em> text.</p>
+  <p>This is <strong>strong</strong> text.</p>
+  <p>This is <mark>highlighted</mark> text.</p>
+  <p>This is <small>small</small> text.</p>
+  <p>This is <del>deleted</del> text.</p>
+  <p>This is <ins>inserted</ins> text.</p>
+  <p>This is <code>inline code</code> text.</p>
+
+</body>
+</html>`}
+]},
+
+{title:"Class time table with rowspan & colspan", files:[
+{name:"Table.html", code:`<!DOCTYPE html>
+<html>
+<head>
+  <title>Time Table</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      text-align: center;
+    }
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      text-align: center;
+      padding: 8px;
+    }
+    table {
+      margin: 20px auto; /* centers the table */
+      width: 80%;
+    }
+    th {
+      background-color: lightblue;
+    }
+    tfoot {
+      background-color: lightgray;
+      font-weight: bold;
+    }
+    /* Highlight labs and electives */
+    .lab { background-color: orange; }
+    .elective { background-color: lightgreen; }
+  </style>
+</head>
+<body>
+  <h2>Time Table</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>DAY/TIME</th>
+        <th>9:00-9:55</th>
+        <th>9:55-10:50</th>
+        <th>10:50-11:05</th>
+        <th>11:05-11:55</th>
+        <th>11:55-12:50</th>
+        <th>12:50-1:30</th>
+        <th>1:30-2:25</th>
+        <th>2:25-3:20</th>
+        <th>3:20-4:15</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>MONDAY</td>
+        <td>CN</td>
+        <td>RM</td>
+        <td rowspan="6">TEA<br>BREAK</td>
+        <td>UNIX</td>
+        <td>TOC</td>
+        <td rowspan="6">LUNCH<br>BREAK</td>
+        <td colspan="3">NSS</td>
+      </tr>
+      <tr>
+        <td>TUESDAY</td>
+        <td>UNIX</td>
+        <td>CN</td>
+        <td>SE</td>
+        <td>TOC</td>
+        <td>RM</td>
+        <td colspan="2">SPORTS</td>
+      </tr>
+      <tr>
+        <td>WEDNESDAY</td>
+        <td>SE</td>
+        <td>RM</td>
+        <td colspan="2" class="lab">CN(B1)/WEB(B2)</td>
+        <td colspan="3" class="lab">MINIPROJECT</td>
+      </tr>
+      <tr>
+        <td>THURSDAY</td>
+        <td>RM</td>
+        <td>UNIX</td>
+        <td>CN</td>
+        <td>SE</td>
+        <td>TOC</td>
+        <td>EVS</td>
+        <td>TUTORIAL</td>
+      </tr>
+      <tr>
+        <td>FRIDAY</td>
+        <td>TOC</td>
+        <td>CN</td>
+        <td>LIBRARY</td>
+        <td>SE</td>
+        <td colspan="3" class="lab">UNIX / CN(B1)/WEB(B2)</td>
+      </tr>
+      <tr>
+        <td>SATURDAY</td>
+        <td colspan="2">AICTE</td>
+        <td colspan="2">AICTE</td>
+        <td colspan="3">AICTE</td>
+      </tr>
+    </tbody>
+
+    <tfoot>
+      <tr>
+        <td colspan="10">Prepared by: Class Coordinator</td>
+      </tr>
+    </tfoot>
+  </table>
+</body>
+</html>`}
+]},
+
+{title:"External style sheet & CSS selectors", files:[
+{name:"style.css", code:`h2 {
+  color: darkblue;
+  font-size: 26px;
+}
+
+h3 {
+  color: steelblue;
+}
+
+p {
+  font-size: 16px;
+}
+
+hr {
+  border: 1px solid lightgray;
+}
+
+div {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+span {
+  color: red;
+  font-weight: bold;
+}
+
+time {
+  color: purple;
+}
+
+img {
+  width: 150px;
+}
+
+a {
+  color: blue;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Class selector */
+.highlight {
+  background: #fff7cc;
+}
+
+/* ID selector */
+#special-box {
+  background: #e0f7ff;
+}`},
+{name:"style.html", code:`<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple CSS Demo</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <h2>Heading Level 2</h2>
+  <h3>Heading Level 3</h3>
+
+  <p>This is a simple paragraph with a <span>highlighted word</span>.</p>
+
+  <hr>
+
+  <div>
+    <p>Paragraph inside a div box.</p>
+  </div>
+
+  <div id="special-box">
+    <p>This uses an ID selector.</p>
+  </div>
+
+  <p class="highlight">This paragraph uses a class selector.</p>
+
+  <p>Today's date: <time>2025-11-17</time></p>
+
+  <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=300&q=60" alt="Sample nature image">
+
+  <p>Visit <a href="https://example.com" target="_blank">Example</a></p>
+
+</body>
+</html>`}
+]},
+
+{title:"Registration form with input elements", files:[
+{name:"registration.html", code:`<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration Form</title>
+  <style>
+    body {
+      background-color: #f2f7ff;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #003366;
+      font-size: 28px;
+    }
+
+    table {
+      margin: auto;
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    td {
+      padding: 10px;
+      color: #003366;
+      font-size: 18px;
+    }
+
+    input, select, textarea {
+      width: 230px;
+      padding: 6px;
+      font-size: 15px;
+      border: 1px solid #999;
+      border-radius: 5px;
+    }
+
+    input[type="radio"] {
+      width: auto;
+    }
+
+    input[type="submit"] {
+      background-color: #003366;
+      color: white;
+      width: 150px;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #0059b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Registration Form</h2>
+
+  <form>
+    <table>
+      <tr>
+        <td>Full Name</td>
+        <td><input type="text" placeholder="Enter your name"></td>
+      </tr>
+
+      <tr>
+        <td>Email</td>
+        <td><input type="email" placeholder="Enter your email"></td>
+      </tr>
+
+      <tr>
+        <td>Password</td>
+        <td><input type="password" placeholder="Enter password"></td>
+      </tr>
+
+      <tr>
+        <td>Gender</td>
+        <td>
+          <input type="radio" name="gender"> Male
+          <input type="radio" name="gender"> Female
+        </td>
+      </tr>
+
+      <tr>
+        <td>Date of Birth</td>
+        <td><input type="date"></td>
+      </tr>
+
+      <tr>
+        <td>Department</td>
+        <td>
+          <select>
+            <option>Computer Science</option>
+            <option>Electronics</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td>Phone Number</td>
+        <td><input type="tel" placeholder="123-456-7890"></td>
+      </tr>
+
+      <tr>
+        <td>Upload Photo</td>
+        <td><input type="file"></td>
+      </tr>
+
+      <tr>
+        <td>Address</td>
+        <td><textarea rows="3" placeholder="Enter address"></textarea></td>
+      </tr>
+
+      <tr>
+        <td colspan="2" style="text-align:center;">
+          <input type="submit" value="Register">
+        </td>
+      </tr>
+    </table>
+  </form>
+
+</body>
+</html>`}
+]},
+
+{title:"Newspaper page with semantic elements", files:[
+{name:"newpaper.html", code:`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Newspaper Page</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef2f3;
+    }
+
+    header {
+      background: #003366;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 26px;
+    }
+
+    section {
+      background: white;
+      margin: 10px;
+      padding: 12px;
+    }
+
+    article {
+      background: #e8f1ff;
+      padding: 10px;
+      margin: 8px 0;
+      color: #003366;
+    }
+
+    aside {
+      background: #fff4cc;
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+
+    figure {
+      text-align: center;
+      background: #f9fbff;
+      padding: 10px;
+    }
+
+    figure img { width: 12%; height: auto; border-radius: 6px; }
+
+    figcaption {
+      color: #333;
+      font-size: 14px;
+    }
+
+    table {
+      width: 90%;
+      margin: auto;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid #333;
+      padding: 8px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    footer {
+      background: #003366;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    .container { display: flex; gap: 15px; margin: 10px; }
+    .main { flex: 3; }
+    .sidebox { flex: 1; background: #fff4cc; padding: 15px; height: fit-content; border-radius: 6px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="main">
+    <header>Daily Simple News</header>
+
+    <section>
+      <h2>Top Story</h2>
+      <article>
+        This is a short article demonstrating semantic elements with simple styling.
+      </article>
+    </section>
+
+    <section>
+      <h2>Photo of the Day</h2>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=600&q=60" alt="sample image">
+        <figcaption>A simple sample image caption.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Weather Table</h2>
+      <table>
+        <tr><th>City</th><th>Temperature</th></tr>
+        <tr><td>Bangalore</td><td>28°C</td></tr>
+        <tr><td>Mumbai</td><td>31°C</td></tr>
+      </table>
+    </section>
+
+    <footer>© 2025 Daily Simple News</footer>
+  </div>
+
+  <aside class="sidebox">
+    <h3>Updates</h3>
+    <p>Latest quick notes and highlights appear here.</p>
+  </aside>
+
+</div>
+
+</body>
+</html>`}
+]},
+
+{title:"Simple calculator (HTML, CSS, JavaScript)", files:[
+{name:"calculator.html", code:`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Calculator</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 40px; }
+    input { width: 200px; height: 40px; font-size: 20px; text-align: right; margin-bottom: 10px; }
+    button { width: 60px; height: 40px; margin: 5px; font-size: 18px; }
+  </style>
+</head>
+<body>
+
+<h3>Simple Calculator</h3>
+
+<input id="disp" readonly placeholder="0"><br>
+
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button><br>
+
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button><br>
+
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button><br>
+
+<button onclick="press('0')">0</button>
+<button onclick="press('.')">.</button>
+<button onclick="clearDisp()">AC</button><br>
+
+<button onclick="press('+')">+</button>
+<button onclick="press('-')">-</button>
+<button onclick="press('*')">*</button><br>
+
+<button onclick="press('/')">/</button>
+<button onclick="press('%')">%</button>
+<button onclick="power()">xʸ</button><br>
+
+<button onclick="square()">x²</button>
+<button onclick="sqrt()">√x</button>
+<button onclick="calc()">=</button>
+
+<script>
+function press(v) {
+  document.getElementById("disp").value += v;
+}
+
+function clearDisp() {
+  document.getElementById("disp").value = "";
+}
+
+function calc() {
+  let exp = document.getElementById("disp").value;
+  document.getElementById("disp").value = eval(exp);
+}
+
+function square() {
+  let v = document.getElementById("disp").value;
+  document.getElementById("disp").value = v * v;
+}
+
+function sqrt() {
+  let v = document.getElementById("disp").value;
+  document.getElementById("disp").value = Math.sqrt(v);
+}
+
+function power() {
+  let base = document.getElementById("disp").value;
+  let exp = prompt("Enter exponent:");
+  document.getElementById("disp").value = Math.pow(base, exp);
+}
+<\/script>
+
+</body>
+</html>`}
+]},
+
+{title:"JSON ↔ Object, Date, CSV & hash from string", files:[
+{name:"json.html", code:`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Program 7 - JSON & Hash</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    button { margin: 5px; padding: 8px 15px; }
+    pre { background: #f2f2f2; padding: 10px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+
+<h2>JSON & Hash Operations</h2>
+
+<button onclick="jsonToObject()">a) JSON → Object</button>
+<button onclick="jsonToDate()">b) JSON → Date</button>
+<button onclick="jsonToCSV()">c1) JSON → CSV</button>
+<button onclick="csvToJSON()">c2) CSV → JSON</button>
+<button onclick="createHash()">d) Hash String</button>
+
+<div id="output"></div>
+
+<script>
+// Function to append output instead of replacing
+function show(text) {
+  document.getElementById("output").innerHTML += "<pre>" + text + "</pre>";
+}
+
+// (a) JSON → Object
+function jsonToObject() {
+  let json = '{"name":"John","age":30}';
+  let obj = JSON.parse(json);
+  show("a) JSON → Object:\\n" + JSON.stringify(obj, null, 2));
+}
+
+// (b) JSON → Date
+function jsonToDate() {
+  let json = '{"date":"2024-05-18"}';
+  let obj = JSON.parse(json);
+  let d = new Date(obj.date);
+  show("b) JSON → Date:\\n" + d);
+}
+
+// (c1) JSON → CSV
+function jsonToCSV() {
+  let data = [
+    { name: "Ravi", age: 22 },
+    { name: "Meera", age: 23 }
+  ];
+
+  let csv = "name,age\\n";
+  data.forEach(r => csv += \`\${r.name},\${r.age}\\n\`);
+
+  show("c1) JSON → CSV:\\n" + csv);
+}
+
+// (c2) CSV → JSON
+function csvToJSON() {
+  let csv = "name,age\\nRavi,22\\nMeera,23";
+  let lines = csv.split("\\n");
+  let result = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    let [name, age] = lines[i].split(",");
+    result.push({ name, age });
+  }
+
+  show("c2) CSV → JSON:\\n" + JSON.stringify(result, null, 2));
+}
+
+// (d) Hash (Browser Web Crypto)
+async function createHash() {
+  let text = "Hello World";
+  let encoder = new TextEncoder();
+  let data = encoder.encode(text);
+
+  let hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  let hashArray = Array.from(new Uint8Array(hashBuffer));
+  let hashHex = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+
+  show("d) Hash (SHA-256):\\n" + hashHex);
+}
+<\/script>
+
+</body>
+</html>`}
+]},
+
+{title:"PHP visitor counter & selection sort", note:"Needs PHP: put the files in C:\\xampp\\htdocs\\weblab\\, start Apache, open http://localhost/weblab/visitor.php or /selectionsort.php", files:[
+{name:"visitor.php", code:`<?php
+// File name where the count is stored
+$file = "counter.txt";
+
+// Check if file exists, if not create it with 0
+if (!file_exists($file)) {
+    file_put_contents($file, 0);
+}
+
+// Read current count
+$count = intval(file_get_contents($file));
+
+// Increase count by 1
+$count++;
+
+// Save updated count back to file
+file_put_contents($file, $count);
+?>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Visitor Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f1f1;
+      text-align: center;
+      padding: 60px;
+    }
+    .box {
+      background: white;
+      width: 350px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #aaa;
+    }
+    h1 {
+      color: #333;
+    }
+    .count {
+      font-size: 40px;
+      font-weight: bold;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Website Visitor Counter</h1>
+  <p>Total Visitors:</p>
+  <div class="count"><?php echo $count; ?></div>
+</div>
+
+</body>
+</html>`},
+{name:"counter.txt", code:`0`},
+{name:"selectionsort.php", code:`<?php
+// Student records stored in an array
+$students = [
+    ["name" => "Arun", "marks" => 85],
+    ["name" => "Bhavana", "marks" => 72],
+    ["name" => "Charan", "marks" => 90],
+    ["name" => "Divya", "marks" => 65],
+    ["name" => "Kiran", "marks" => 80]
+];
+
+// ---------- Selection Sort on marks ----------
+$n = count($students);
+
+for ($i = 0; $i < $n - 1; $i++) {
+    $min = $i;
+    for ($j = $i + 1; $j < $n; $j++) {
+        if ($students[$j]['marks'] < $students[$min]['marks']) {
+            $min = $j;
+        }
+    }
+
+    // Swap values
+    $temp = $students[$i];
+    $students[$i] = $students[$min];
+    $students[$min] = $temp;
+}
+?>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Selection Sort - Student Records</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+      text-align: center;
+    }
+    table {
+      margin: auto;
+      width: 50%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0px 0px 10px #aaa;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background: #007bff;
+      color: white;
+    }
+    h2 {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Student Records Sorted by Marks (Selection Sort)</h2>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Marks</th>
+  </tr>
+
+  <?php foreach ($students as $s) { ?>
+  <tr>
+    <td><?php echo $s['name']; ?></td>
+    <td><?php echo $s['marks']; ?></td>
+  </tr>
+  <?php } ?>
+</table>
+
+</body>
+</html>`}
+]},
+
+{title:"jQuery append, animate & change color", note:"Needs internet: jQuery loads from its CDN", files:[
+{name:"jquery.html", code:`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>jQuery script</title>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"><\/script>
+
+  <style>
+    body { font-family: Arial; padding: 20px; }
+
+    #boxAnimate, #boxColor {
+      width: 100px;
+      height: 100px;
+      background: skyblue;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    button {
+      margin: 8px;
+      padding: 8px 15px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>(a) Append Content to Paragraph and List</h2>
+
+<p id="p1">This is an existing paragraph.</p>
+
+<ul id="list1">
+  <li>Existing Item 1</li>
+  <li>Existing Item 2</li>
+</ul>
+
+<button id="btnAppend">Append Content</button>
+
+<hr>
+
+<h2>(b) Animate an Element Using animate()</h2>
+
+<div id="boxAnimate"></div>
+
+<button id="btnAnimate">Animate</button>
+
+<hr>
+
+<h2>(c) Change the Color of a Div</h2>
+
+<div id="boxColor"></div>
+
+<button id="btnColor">Change Color</button>
+
+<script>
+// (a) Append content
+$("#btnAppend").click(function() {
+  $("#p1").append(" → New text added.");
+  $("#list1").append("<li>New item added</li>");
+});
+
+// (b) Animate element
+$("#btnAnimate").click(function() {
+  $("#boxAnimate").animate({
+    left: "150px",
+    width: "150px",
+    height: "150px"
+  }, 1000);
+});
+
+// (c) Change color of a div
+$("#btnColor").click(function() {
+  $("#boxColor").css("background", "lightgreen");
+});
+<\/script>
+
+</body>
+</html>`}
+]},
+
+{title:"Ajax with & without jQuery, getJSON, parseJSON", note:"Keep all 3 files in one folder and open through a server (XAMPP or VS Code Live Server). Double-clicking ajax.html blocks the requests.", files:[
+{name:"ajax.html", code:`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX Demonstration</title>
+
+  <\!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"><\/script>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
+    h2 { color: darkblue; }
+    #output, #output2, #jsonData, #parsedData {
+      border: 1px solid #aaa;
+      padding: 10px;
+      margin-top: 10px;
+      min-height: 40px;
+    }
+    button { margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <h1>AJAX</h1>
+
+  <\!-- A: AJAX Without jQuery -->
+  <h2>a) AJAX Without jQuery (Load data.txt)</h2>
+  <button onclick="loadWithoutJquery()">Load Text</button>
+  <div id="output"></div>
+
+  <\!-- B: AJAX With jQuery -->
+  <h2>b) AJAX With jQuery (Load data.txt)</h2>
+  <button id="btnJqueryAjax">Load Text Using jQuery</button>
+  <div id="output2"></div>
+
+  <\!-- C: getJSON() Example -->
+  <h2>c) jQuery getJSON() Method (Load data.json)</h2>
+  <button id="btnGetJSON">Load JSON</button>
+  <div id="jsonData"></div>
+
+  <\!-- D: parseJSON() Example -->
+  <h2>d) parseJSON() Method (Convert JSON String)</h2>
+  <button onclick="parseJsonData()">Parse JSON String</button>
+  <div id="parsedData"></div>
+
+<script>
+// a) AJAX without jQuery
+function loadWithoutJquery() {
+  let xhr = new XMLHttpRequest();
+  xhr.open("GET", "data.txt", true);
+
+  xhr.onload = function() {
+    if (xhr.status === 200) {
+      document.getElementById("output").innerHTML = xhr.responseText;
+    }
+  };
+
+  xhr.send();
+}
+
+// b) AJAX with jQuery
+$("#btnJqueryAjax").click(function() {
+  $.ajax({
+    url: "data.txt",
+    success: function(result) {
+      $("#output2").html(result);
+    }
+  });
+});
+
+// c) getJSON() Method
+$("#btnGetJSON").click(function() {
+  $.getJSON("data.json", function(data) {
+    $("#jsonData").html(
+      "Name: " + data.name +
+      "<br>Age: " + data.age +
+      "<br>City: " + data.city
+    );
+  });
+});
+
+// d) parseJSON() Method
+function parseJsonData() {
+  let jsonString = '{"id":101, "product":"Laptop", "price":45000}';
+  let parsed = jQuery.parseJSON(jsonString);
+
+  document.getElementById("parsedData").innerHTML =
+    "ID: " + parsed.id +
+    "<br>Product: " + parsed.product +
+    "<br>Price: ₹ " + parsed.price;
+}
+<\/script>
+
+</body>
+</html>`},
+{name:"data.txt", code:`This content is loaded using Ajax.`},
+{name:"data.json", code:`{
+  "name": "John",
+  "age": 25,
+  "city": "Bengaluru"
+}`}
+]}
+];
+
+const list = document.getElementById('list');
+
+function copyButton(code) {
+  const btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'Copy';
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = 'Copied ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 1200);
+    });
+  });
+  return btn;
+}
+
+programs.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const head = document.createElement('div');
+  head.className = 'card-head';
+  head.innerHTML = `
+    <div class="card-title">
+      <span class="num">P${i+1}</span>
+      <span class="desc">${p.title}</span>
+    </div>
+    <div class="actions">
+      <span class="chev">▶</span>
+    </div>
+  `;
+  head.addEventListener('click', () => card.classList.toggle('open'));
+
+  // One file: Copy sits on the row. Several files: each gets its own Copy inside.
+  const actions = head.querySelector('.actions');
+  if (p.files.length === 1) {
+    actions.prepend(copyButton(p.files[0].code));
+  } else {
+    const count = document.createElement('span');
+    count.className = 'count';
+    count.textContent = p.files.length + ' files';
+    actions.prepend(count);
+  }
+
+  const body = document.createElement('div');
+  body.className = 'card-body';
+  if (p.note) {
+    const note = document.createElement('div');
+    note.className = 'note';
+    note.textContent = p.note;
+    body.appendChild(note);
+  }
+  p.files.forEach((f) => {
+    const fh = document.createElement('div');
+    fh.className = 'file-head';
+    fh.textContent = f.name;
+    if (p.files.length > 1) fh.appendChild(copyButton(f.code));
+    const pre = document.createElement('pre');
+    pre.textContent = f.code;
+    body.append(fh, pre);
+  });
+
+  card.appendChild(head);
+  card.appendChild(body);
+  list.appendChild(card);
+});
+</script>
+</body>
+</html>
